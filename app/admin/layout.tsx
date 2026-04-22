@@ -47,11 +47,11 @@ export default async function AdminLayout({
 
       {/* Body */}
       <div className="min-h-0 flex-1 overflow-hidden bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFF] to-white">
-        <div className="container mx-auto flex h-full gap-6 overflow-hidden">
+        <div className="flex h-full w-full overflow-hidden">
           <AdminSidebarShell role={session.user.role} />
 
           {/* Page content */}
-          <main className="min-w-0 flex-1 overflow-y-auto py-6 pr-1">
+          <main className="min-w-0 flex-1 overflow-y-auto px-4 py-6 md:px-6 lg:px-8">
             {children}
           </main>
         </div>

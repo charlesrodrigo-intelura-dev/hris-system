@@ -19,17 +19,38 @@ export default function UserAppShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const collapseSidebar = isPayrollPath(pathname);
+  const forceCollapsed = isPayrollPath(pathname);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = React.useState(
+    forceCollapsed
+  );
+
+  React.useEffect(() => {
+    if (forceCollapsed) {
+      setIsSidebarCollapsed(true);
+    }
+  }, [forceCollapsed]);
+
+  const collapseSidebar = forceCollapsed || isSidebarCollapsed;
 
   return (
     <div className="flex h-full w-full gap-6">
       <aside
         className={cn(
           "hidden h-full shrink-0 overflow-y-auto border-r border-[#1D4ED8]/45 bg-gradient-to-b from-[#0B1F5F] via-[#123187] to-[#1D4ED8] py-5 md:block",
-          collapseSidebar ? "w-20 overflow-x-hidden" : APP_SIDEBAR_WIDTH_CLASS
+          collapseSidebar
+            ? "w-16 overflow-x-hidden lg:w-20"
+            : APP_SIDEBAR_WIDTH_CLASS
         )}
       >
-        <UserSidebar role={role} collapsed={collapseSidebar} />
+        <UserSidebar
+          role={role}
+          collapsed={collapseSidebar}
+          onToggleCollapsed={
+            forceCollapsed
+              ? undefined
+              : () => setIsSidebarCollapsed((previous) => !previous)
+          }
+        />
       </aside>
 
       <main className="scrollbar-hidden min-h-0 w-full flex-1 overflow-y-auto bg-transparent py-5 pl-4 pr-4 md:pl-6 md:pr-6">

@@ -11,6 +11,7 @@ import {
   FileText,
   LayoutDashboard,
   MessageSquareText,
+  PanelLeft,
   Receipt,
   Settings,
   Star,
@@ -214,9 +215,11 @@ export function UserSidebarNav({
 export default function Sidebar({
   role,
   collapsed = false,
+  onToggleCollapsed,
 }: {
   role?: string | null;
   collapsed?: boolean;
+  onToggleCollapsed?: () => void;
 }) {
   return (
     <div className={cn("flex h-full flex-col", collapsed ? "px-2" : "px-4")}>
@@ -239,11 +242,36 @@ export default function Sidebar({
             />
           </Link>
         </div>
-        {!collapsed ? (
-          <p className="mb-3 mt-3 text-center text-base font-semibold text-white">
-            Dashboard
-          </p>
-        ) : null}
+        <div
+          className={cn(
+            "mb-3 mt-3 flex items-center",
+            collapsed ? "justify-center" : "justify-between"
+          )}
+        >
+          {!collapsed ? (
+            <p className="text-center text-base font-semibold text-white">
+              Dashboard
+            </p>
+          ) : null}
+          {onToggleCollapsed ? (
+            <button
+              type="button"
+              onClick={onToggleCollapsed}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className={cn(
+                "inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-[#DBEAFE] transition hover:border-[#93C5FD]/60 hover:bg-white/12 hover:text-white",
+                collapsed && "mx-auto"
+              )}
+            >
+              <PanelLeft
+                className={cn(
+                  "h-4 w-4 transition-transform",
+                  collapsed && "rotate-180"
+                )}
+              />
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <UserSidebarNav role={role} collapsed={collapsed} />

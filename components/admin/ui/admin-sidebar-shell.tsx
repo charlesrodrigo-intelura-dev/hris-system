@@ -10,8 +10,8 @@ export default function AdminSidebarShell({ role }: { role?: string | null }) {
   return (
     <aside
       className={cn(
-        "hidden h-full shrink-0 border-r border-[#1D4ED8]/45 bg-gradient-to-b from-[#0B1F5F] via-[#123187] to-[#1D4ED8] py-6 transition-[width] duration-200 md:block",
-        collapsed ? "w-20" : "w-56"
+        "hidden h-full shrink-0 overflow-y-auto border-r border-[#1D4ED8]/45 bg-gradient-to-b from-[#0B1F5F] via-[#123187] to-[#1D4ED8] py-6 transition-[width] duration-200 md:block",
+        collapsed ? "w-16 lg:w-20" : "w-60 lg:w-64"
       )}
     >
       <Sidebar
